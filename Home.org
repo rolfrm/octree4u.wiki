@@ -8,6 +8,7 @@ The current version, supports generating an octree in to ways.
 
 It renders the thing, by iterating 'render'-depth first, this is a simple technique, for rendering the most distant voxel first, it does not use any depth buffering as the order of all voxels are known.
 #+CAPTION First renderer version.
+#+NAME Isometric Octree Renderer
 [[https://raw.githubusercontent.com/wiki/rolfrm/octree4u/isov.png]]
 
 *** Entity Tracking
