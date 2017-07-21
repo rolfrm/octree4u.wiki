@@ -42,12 +42,18 @@ Optimization: Only update nodes that were moved.
 *** Camera Control
 - Zoom.
 - Move camera within grid.
+- Avoid rendering blocks outside of the view. ('frustum' culling)
+
 
 *** Gravity
 
 This should be simple enough, but I need to make sure that movement is not tried if a unit stands on XSground. But rather that within one epsilon, it just clamps to the floor. This will save some performance when it needs to split the entity into ajacent boxes.
 
 Gravity is mostly there to ensure that things stays on the ground.
+
+This should just be a simple kinetics simulation, with a gravity force and an opposite friction force.  This means every entity has a velocity.
+
+*** Shadows
 
 *** Path Finding
 Do some kind of surface walk algorithm, that does collision detection locally as it goes.
