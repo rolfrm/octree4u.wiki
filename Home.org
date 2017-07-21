@@ -17,7 +17,8 @@ The octree has two basic types of content, tiles and entities. Tiles has a fixed
 
 To start with, a node should be maximally one node away from its containing. preferably less. However, this is not enough. Rendering issues still happen in some common edge cases:
 
-[logo](rendering_overlap.png)
+#+Name: logo
+[[./rendering_overlap.png]]
 
 To fix this the nodes that overlap multiple cells needs to be rendered for each cell it collides with - but only the part that can be seen. So the rendering system needs to be modified to support rendering a section of a voxel.
 
