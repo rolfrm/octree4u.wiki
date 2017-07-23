@@ -24,7 +24,7 @@ To fix this the nodes that overlap multiple cells needs to be rendered for each 
 
 It turns out that each cell in the octree can contain multiple items, so instead of having each cell optionally be a list, I decided that they are always lists. An empty list is still just 0 as a u32. This is a simplification that makes everything a lot simpler, but for tile cells it does waste 4bytes per cell, which can amount to a lot. There is an optimization that can be done that removes this, but its not worth the effort right now.
 
-*** Entity Collision Detection
+*** (Skipped)Entity Collision Detection
 
 Since entities are now split in to the cells they touch, collision detection can now be done by just looking up the tree to find things that collides there. Of course this means that things has to be moved first, then if there is a collision some of the things has to be moved back again and the sub nodes needs to be updated again.
 
@@ -43,9 +43,9 @@ Optimization: Only update nodes that were moved.
 - Zoom.
 - Move camera within grid.
 - Avoid rendering blocks outside of the view. ('frustum' culling)
+- Center on - functionality which should make it possible to show a specific cell within the octree. For this probably an octree iterator is needed
 
-
-*** Gravity
+*** (Skipped) Gravity
 
 This should be simple enough, but I need to make sure that movement is not tried if a unit stands on XSground. But rather that within one epsilon, it just clamps to the floor. This will save some performance when it needs to split the entity into ajacent boxes.
 
@@ -53,12 +53,30 @@ Gravity is mostly there to ensure that things stays on the ground.
 
 This should just be a simple kinetics simulation, with a gravity force and an opposite friction force.  This means every entity has a velocity.
 
-*** Shadows
+// there is some kind of bug related to being locked at multiple axes at the same time.
+
+*** (On Hold) Octree Casting
+Since the game I am aiming at making is not actually physics based, I have decided to go in another direction. Instead I will try to use a technique called octree casting to solve issues like graivity. Its essentially sweep collision detection for octrees. It works like this:
+*** Simple Move Resolution
+When a thing has moved, there is a risk that it collided with something else. 
+Everyhing that moved should be collision detected. If there was a collision it needs to be moved back.
+Since it might now be covering for something else, that needs to be updated as well. 
+This iterative system needs to be run until no more collisions occurs.
+
+*** Click Detection
+Casting a ray down through the octree to figure out what was hit. That ray needs to travel recursively down to check inside octrees what was hit
+*** Textured Voxels
+The simplest here would be to map a texture to the picture of a voxel. For this I use a texture atlas containing all the cube materials and pixel 0,0 is just a white. 
+But then I will get problems with pixelation. I might just make two shaders instead, unless I clip to the bounds.
+Also the shaders needs a color uniform.
 
 *** Path Finding
 Do some kind of surface walk algorithm, that does collision detection locally as it goes.
  - Test move around the map
 
+
+
+*** Shadows
 
 ** Game Play
 
