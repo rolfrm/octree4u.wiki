@@ -64,32 +64,61 @@ Since it might now be covering for something else, that needs to be updated as w
 This iterative system needs to be run until no more collisions occurs.
 
 *** Click Detection
-Casting a ray down through the octree to figure out what was hit. That ray needs to travel recursively down to check inside octrees what was hit
+Casting a ray down through the octree to figure out what was hit. That ray needs to travel recursively down to check inside octrees what was hit.
+This is easy enough. The calculated data should contain enough information that its possible to find out which voxel in which model and sub model was hit.
+The octrees are recursive, but an octree can also contain an offset octree (model), that can be hit.
+
 *** Textured Voxels
 The simplest here would be to map a texture to the picture of a voxel. For this I use a texture atlas containing all the cube materials and pixel 0,0 is just a white. 
 But then I will get problems with pixelation. I might just make two shaders instead, unless I clip to the bounds.
-Also the shaders needs a color uniform.
+Also the shaders needs base color uniform, so that colored voxels can be made without a texture.
 
+The textures will be contained in a texture atlas. voxel can have its own texture. The texture will follow the outline of the voxel. Parts the go past the voxel will not be drawn. If its wanted to create a 'grass' voxel, that is drawn on top of a voxel, that needs to go in the space above the ground voxel. This should be reasonably simple to implement.
+
+Optionally a depth texture can be defined for the voxel. This will give the opportunity affect how the render order is done. depth will be between 0-1 and scaled for the voxel into view space upon rendering.
+
+This means the tile format will need to be specified. A tile can have multiple modes:
+- Solid color
+- Textured
+- Textured with depth texture
+
+For this i will need to generate a icy-vector definition that contains the data I need.
+
+*** Rendering with Depth
+The current rendering scheme works well, but its not going to be able to fix all the issues I have with depth.
+So I will have to enable the depth buffer in order to get some decent quality output. Still its good to be able to do the sorting for alpha blended stuff.
 *** Path Finding
-Do some kind of surface walk algorithm, that does collision detection locally as it goes.
+Do some kind of surface walk algorithm, that does collision detection locally as it goes. It could be quite complicated to make a good A* implementation on an octree, be cause it has to only follow the surface.
  - Test move around the map
+ 
 
+*** Change based updates.
+In order to scale most efficiently, only areas that has a chance of containing changes needs to be updated. Alternatively, I should only update the area nearby the player or nearby AI units. However, this would mean that I need to find the highest common nodes that contain non-tile things and update them. 
 
+For rendering I should prune areas that does not intersect with the fustrum.
+
+*** Palette Cycled voxels.
+I should try to implement the idea I had of mixing palette cycling and voxel rendering. Palette cycling will not work with extremely high scale rendering as that would depend on a lot of caching. Unless an algorithm was developed that could generate the cache and take palette cycles into account. This would give some issues with alpha blending, but If the color... 
+*** Optimized voxel rendering
+Most of the time large parts of the tree does not change. So there is not really any reason to keep drawing them. To fix this issue, sections larger than N leaf nodes should be rendered into a framebuffer and stored for later. This will make it possible for the rendering to scale to an extremely large number of voxels.
+
+This will give me trouble if palette cycling is used, but this issue can be fixed by marking a color if it is used in a palette. Then I will need to move the palette to a texture so that lookups can be done.
 
 *** Shadows
+TBD
+
+*** Bloom
+TBD
 
 ** Game Play
+As an experiement, i will create a trippy game in the visual style of VVVVVV or Super Hexagon. It will be a puzzle game, possibly with a bit of light platforming. Since I'm not really interested in telling a story, I will try to focus on creating funky graphical effects and some fun puzzles.
 
-Test of building a strategy game that plays out within the Octree.    
+Currently this is the status after I implemented palette cycle. Palette cycling is used, but I had no time to create a gif.
 
-*** Entity Action points / action point recovery
-Initially all entities has a max of X action points and recovers Y per second.
+#+Name: logo
+[[images/palette cycling.png]]
 
-*** Actions
-**** Pick up item from ground
-**** Wield item
-**** Use wielded item
-**** Put item in inventory
-**** Take item from inventory
-**** Use wielded item on target
 
+This is where I want to go. Mostly it can be achived with what I already have, I just need bloom. This can be  implemented by rendering some materials to a framebuffer that is then blurred and added to the final result. I might also want lighting at some point. Shadows are essential for platforming.
+
+[[images/direction.png]]
