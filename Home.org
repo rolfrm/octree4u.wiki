@@ -107,8 +107,13 @@ This will give me trouble if palette cycling is used, but this issue can be fixe
 *** Shadows
 TBD
 
-*** Bloom
-TBD
+*** Bloom / Glow
+Bloom is implemented as a separate draw call for each drawn element. This is done to avoid glow coming from an object that is occluded. The palettes used contain information about the glow element, so the glow can vary depending on which kind of state the palette is in. 
+
+Bloom is normally implemented by rendering to a HDR framebuffer and then blurring depending on the intensity of the light, but since I would like a bit more control over the amount of glow I have implemented it as a separate frame buffer where glowing items are drawn to. In the current implementation I have used a box filter. A gaussian blur filter might give better results, but at the moment I dont see it as an issue.
+
+[[images/glow.gif]]
+
 
 ** Game Play
 As an experiement, i will create a trippy game in the visual style of VVVVVV or Super Hexagon. It will be a puzzle game, possibly with a bit of light platforming. Since I'm not really interested in telling a story, I will try to focus on creating funky graphical effects and some fun puzzles.
